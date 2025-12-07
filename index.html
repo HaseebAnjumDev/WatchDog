@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WatchDog - IoT Devices Security Dashboard</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" 
+    href="data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='%232563eb'%3E%3Cpath%20d='M12%202L1%207v6c0%205%204%209%2011%209s11-4%2011-9V7L12%202z'/%3E%3C/svg%3E">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto:wght@400;500;700&family=Montserrat:wght@400;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Swiper CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/swiper@latest/swiper-bundle.min.css" rel="stylesheet" />
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.3.1/css/glightbox.min.css" />
+    
+    <link href="https://cdn.jsdelivr.net/npm/glightbox@3.3.1/dist/css/glightbox.min.css" rel="stylesheet" />
+
+
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css">
+
+    <!-- Main CSS File -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+    <!-- Page content goes here -->
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg shadow-sm fixed-top" aria-label="Main navigation">
+        <div class="container">
+
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#" aria-current="page">
+                <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='%232563eb'%3E%3Cpath%20d='M12%202L1%207v6c0%205%204%209%2011%209s11-4%2011-9V7L12%202z'/%3E%3C/svg%3E"
+                         width="40" height="40" class="d-inline-block align-text-top" alt="WatchDog Logo">
+                <span class="brand-text">WatchDog</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+                            aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <!-- Custom toggler icon for improved clarity and brand color -->
+                <span class="toggler-icon" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                </span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html #hero">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#tech">Tech Stack</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#how-to-use">How to Use</a></li>
+                    <li class="nav-item">
+                        <a class="btn btn-primary nav-btn ms-3" href="#download">Download</a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section">
+
+      <div class="container">
+
+        <div class="row align-items-center">
+
+                <div class="col-lg-6">
+                    <h1 class="hero-title display-5 fw-bold">
+                        <span class="accent">WatchDog</span> – IoT Devices Security Dashboard
+                    </h1>
+
+                    <p class="hero-lead lead mt-3">
+                        Protect, monitor, and analyze your IoT devices with real-time security intelligence.
+                        WatchDog brings advanced scanning, threat detection, and network monitoring into one powerful dashboard.
+                    </p>
+
+                    <a href="#download" class="btn btn-primary btn-lg hero-cta mt-3" role="button" aria-label="Download WatchDog">
+                        <i class="bi bi-download me-2"></i>Download Now
+                    </a>
+                </div>
+
+
+          <div class="col-lg-6">
+            <div class="hero-image-wrapper">
+              <img src="assets/images/watchdog dashboard.png" alt="WatchDog Dashboard" class="img-fluid hero-image">
+            <div class="floating-badges">
+                <div class="badge-item">
+                    <i class="bi bi-shield-check"></i>
+                    <span>Threat Detection</span>
+                </div>
+                <div class="badge-item">
+                    <i class="bi bi-wifi"></i>
+                    <span>Network Scanning</span>
+                </div>
+                <div class="badge-item">
+                    <i class="bi bi-file-earmark-pdf-fill"></i>
+                    <span>Export Results / PDF Report</span>
+                </div>
+            </div>
+              </div>
+            </div>
+          </div>
+            </div>
+        </div>
+
+
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5">
+        <div class="container text-center">
+            <h2 class="fw-bold mb-4">WatchDog Features</h2>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card shadow-sm p-4">
+                        <i class="bi bi-wifi fs-1 text-primary"></i>
+                        <h5 class="fw-bold mt-3">Network Scanning</h5>
+                        <p>Scan Wi-Fi networks, detect connected devices, and identify unauthorized access instantly.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card shadow-sm p-4">
+                        <i class="bi bi-shield-check fs-1 text-primary"></i>
+                        <h5 class="fw-bold mt-3">Threat Detection</h5>
+                        <p>Identify vulnerabilities, open ports, and weak configurations across connected IoT devices.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card shadow-sm p-4">
+                        <i class="bi bi-graph-up-arrow fs-1 text-primary"></i>
+                        <h5 class="fw-bold mt-3">Real-Time Monitoring</h5>
+                        <p>Live insights, alerts, and continuous monitoring for network and device activities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- About Section -->
+    <section id="about" class="py-6 bg-gradient-light position-relative">
+        <div class="container">
+            <div class="about-grid">
+                <!-- Single-column layout: description + features (aside removed) -->
+                <div>
+                    <span class="accent-badge" aria-hidden="true"><i class="bi bi-shield-lock-fill"></i> WatchDog • IoT Security</span>
+
+                    <h2 class="fw-bold mt-3 mb-2">About WatchDog — Protect. Monitor. Analyze.</h2>
+
+                    <p class="text-muted mb-4">
+                        WatchDog is a next-generation IoT Devices Security Dashboard that gives you complete visibility over
+                        connected devices on your local network. Built for speed and accuracy, it combines ARP-level discovery,
+                        high-speed TCP scanning, and real-time monitoring to surface actionable security insights.
+                    </p>
+
+                    <div class="card about-card p-4">
+                        <div class="row g-3">
+                            <div class="col-12 col-md-6">
+                                <div class="feature-item">
+                                    <div class="feature-icon"><i class="bi bi-people-fill" aria-hidden="true"></i></div>
+                                    <div>
+                                        <h6 class="mb-1 fw-semibold">Comprehensive Device Discovery</h6>
+                                        <p class="small text-muted mb-0">Automatically detect devices on your LAN with ARP-level precision.</p>
+                                    </div>
+                                </div>
+
+                                <div class="feature-item">
+                                    <div class="feature-icon"><i class="bi bi-activity" aria-hidden="true"></i></div>
+                                    <div>
+                                        <h6 class="mb-1 fw-semibold">Real-Time Security Monitoring</h6>
+                                        <p class="small text-muted mb-0">Continuous monitoring that flags suspicious behavior and exposed services.</p>
+                                    </div>
+                                </div>
+
+                                <div class="feature-item">
+                                    <div class="feature-icon"><i class="bi bi-bug-fill" aria-hidden="true"></i></div>
+                                    <div>
+                                        <h6 class="mb-1 fw-semibold">Smart Vulnerability Detection</h6>
+                                        <p class="small text-muted mb-0">Detects legacy protocols, unencrypted admin panels, and insecure services.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <div class="feature-item">
+                                    <div class="feature-icon"><i class="bi bi-speedometer2" aria-hidden="true"></i></div>
+                                    <div>
+                                        <h6 class="mb-1 fw-semibold">High-Speed Scanning</h6>
+                                        <p class="small text-muted mb-0">Optimized multi-threaded TCP & ARP scanning for fast, reliable assessments.</p>
+                                    </div>
+                                </div>
+
+                                <div class="feature-item">
+                                    <div class="feature-icon"><i class="bi bi-display-fill" aria-hidden="true"></i></div>
+                                    <div>
+                                        <h6 class="mb-1 fw-semibold">Interactive Dashboard</h6>
+                                        <p class="small text-muted mb-0">Live device status, open ports, hostnames, MACs and security issues—at a glance.</p>
+                                    </div>
+                                </div>
+
+                                <div class="feature-item">
+                                    <div class="feature-icon"><i class="bi bi-laptop-fill" aria-hidden="true"></i></div>
+                                    <div>
+                                        <h6 class="mb-1 fw-semibold">Cross-Platform Desktop</h6>
+                                        <p class="small text-muted mb-0">Native app powered by PyWebView with PDF export and offline-first privacy.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="about-cta d-flex flex-column flex-sm-row gap-2 mt-3">
+                            <a href="#download" class="btn btn-primary btn-lg"><i class="bi bi-download me-2"></i>Download WatchDog</a>
+                            <a href="#tech" class="btn btn-outline-primary btn-lg d-flex align-items-center gap-2 align-self-center">
+                                <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+                                <span>View Tech Details</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    <!-- Tech Stack Section -->
+    <section id="tech" class="py-5">
+        <div class="container text-center">
+            <h2 class="fw-bold mb-4">Tech Stack</h2>
+            <p class="text-muted mx-auto mb-5" style="max-width: 700px;">
+                WatchDog is engineered using modern, secure, and reliable technologies—combining a 
+                Python-powered network engine with a high-performance web interface to deliver fast, 
+                accurate, and privacy-focused IoT security insights.
+            </p>
+
+        <div class="row g-4">
+
+            <!-- Languages & Runtimes -->
+            <div class="col-lg-4 col-md-6 d-flex">
+                <div class="tech-card d-flex align-items-start gap-3 p-4 bg-white border rounded-4 shadow-sm w-100">
+                    <div class="tech-icon d-flex align-items-center justify-content-center rounded-3
+                                bg-primary bg-opacity-10 flex-shrink-0">
+                        <i class="bi bi-terminal-fill"></i>
+                    </div>
+                    <div class="tech-content text-start">
+                        <h5 class="fw-semibold mb-1">Languages &amp; Runtimes</h5>
+                        <p class="text-muted mb-2">
+                            Primary languages and execution environments used by WatchDog.
+                        </p>
+                        <ul class="tech-list small text-muted mb-0 ps-3">
+                            <li class="mb-1">Python 3.11+ (scanning &amp; backend logic)</li>
+                            <li>JavaScript (dashboard interactions)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Platforms & Distribution -->
+            <div class="col-lg-4 col-md-6 d-flex">
+                <div class="tech-card d-flex align-items-start gap-3 p-4 bg-white border rounded-4 shadow-sm w-100">
+                    <div class="tech-icon d-flex align-items-center justify-content-center rounded-3
+                                bg-primary bg-opacity-10 flex-shrink-0">
+                        <i class="bi bi-windows"></i>
+                    </div>
+                    <div class="tech-content text-start">
+                        <h5 class="fw-semibold mb-1">Platforms &amp; Distribution</h5>
+                        <p class="text-muted mb-2">
+                            Target platforms and packaging for desktop distribution.
+                        </p>
+                        <ul class="tech-list small text-muted mb-0 ps-3">
+                            <li class="mb-1">Windows native installer (MSI/EXE)</li>
+                            <li>Cross-platform builds via PyWebView / native wrappers</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Frameworks & Libraries -->
+            <div class="col-lg-4 col-md-6 d-flex">
+                <div class="tech-card d-flex align-items-start gap-3 p-4 bg-white border rounded-4 shadow-sm w-100">
+                    <div class="tech-icon d-flex align-items-center justify-content-center rounded-3
+                                bg-primary bg-opacity-10 flex-shrink-0">
+                        <i class="bi bi-box"></i>
+                    </div>
+                    <div class="tech-content text-start">
+                        <h5 class="fw-semibold mb-1">Frameworks &amp; Libraries</h5>
+                        <p class="text-muted mb-2">
+                            Core libraries used throughout the project.
+                        </p>
+                        <ul class="tech-list small text-muted mb-0 ps-3">
+                            <li class="mb-1">Flask / lightweight Python web layer</li>
+                            <li class="mb-1">PyWebView for desktop UI</li>
+                            <li>Bootstrap 5 for responsive UI</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Networking & Scanning -->
+            <div class="col-lg-4 col-md-6 d-flex">
+                <div class="tech-card d-flex align-items-start gap-3 p-4 bg-white border rounded-4 shadow-sm w-100">
+                    <div class="tech-icon d-flex align-items-center justify-content-center rounded-3
+                                bg-primary bg-opacity-10 flex-shrink-0">
+                        <i class="bi bi-wifi"></i>
+                    </div>
+                    <div class="tech-content text-start">
+                        <h5 class="fw-semibold mb-1">Networking &amp; Scanning</h5>
+                        <p class="text-muted mb-2">
+                            Network tooling for discovery and analysis.
+                        </p>
+                        <ul class="tech-list small text-muted mb-0 ps-3">
+                            <li class="mb-1">ARP &amp; TCP-based discovery</li>
+                            <li class="mb-1">Scapy and optimized socket-based scanners</li>
+                            <li>Optional integration with nmap for extended probes</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Storage & Reporting -->
+            <div class="col-lg-4 col-md-6 d-flex">
+                <div class="tech-card d-flex align-items-start gap-3 p-4 bg-white border rounded-4 shadow-sm w-100">
+                    <div class="tech-icon d-flex align-items-center justify-content-center rounded-3
+                                bg-primary bg-opacity-10 flex-shrink-0">
+                        <i class="bi bi-database-fill"></i>
+                    </div>
+                    <div class="tech-content text-start">
+                        <h5 class="fw-semibold mb-1">Storage &amp; Reporting</h5>
+                        <p class="text-muted mb-2">
+                            Data persistence and export formats.
+                        </p>
+                        <ul class="tech-list small text-muted mb-0 ps-3">
+                            <li class="mb-1">SQLite for local secure storage</li>
+                            <li class="mb-1">PDF export for reports</li>
+                            <li>JSON/CSV exports for integrations</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security & Privacy -->
+            <div class="col-lg-4 col-md-6 d-flex">
+                <div class="tech-card d-flex align-items-start gap-3 p-4 bg-white border rounded-4 shadow-sm w-100">
+                    <div class="tech-icon d-flex align-items-center justify-content-center rounded-3
+                                bg-primary bg-opacity-10 flex-shrink-0">
+                        <i class="bi bi-shield-lock-fill"></i>
+                    </div>
+                    <div class="tech-content text-start">
+                        <h5 class="fw-semibold mb-1">Security &amp; Privacy</h5>
+                        <p class="text-muted mb-2">
+                            Practices and components used to safeguard users and data.
+                        </p>
+                        <ul class="tech-list small text-muted mb-0 ps-3">
+                            <li class="mb-1">TLS for remote/optional connections</li>
+                            <li class="mb-1">Local-first architecture; data stored on-device</li>
+                            <li>Adherence to secure coding and dependency hygiene</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+        <style>
+    /* minimal custom styling */
+    .tech-card {
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .tech-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .tech-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.375rem; /* ~22px */
+        color: #4f46e5; /* Tailwind Indigo-600 */
+    }
+        </style>
+    </section>
+
+
+<!-- How to Use Section -->
+ 
+<section id="how-to-use" class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold">How to Use WatchDog</h2>
+            <p class="text-muted mx-auto" style="max-width:720px;">
+                Quick, secure steps to get WatchDog scanning your local network. Follow each step carefully
+                to ensure accurate discovery and results.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12">
+                <div class="row g-3">
+                    <div class="col-12">
+                        <div class="card h-100 p-3 shadow-sm">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="badge bg-primary text-white rounded-3 fs-5">1</div>
+                                <div>
+                                    <h5 class="mb-1 fw-semibold">Download and Install</h5>
+                                    <p class="mb-0 text-muted">
+                                        Download the official WatchDog installer for your device and complete the installation.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="card h-100 p-3 shadow-sm">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="badge bg-primary text-white rounded-3 fs-5">2</div>
+                                <div>
+                                    <h5 class="mb-1 fw-semibold">Ensure Network Connectivity</h5>
+                                    <p class="mb-0 text-muted">
+                                        Make sure the device running WatchDog is connected to the same network you intend to scan
+                                        and has internet access if you need updates.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="card h-100 p-3 shadow-sm">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="badge bg-primary text-white rounded-3 fs-5">3</div>
+                                <div>
+                                    <h5 class="mb-1 fw-semibold">Run the Native App</h5>
+                                    <p class="mb-0 text-muted">
+                                        Launch WatchDog by running the native executable on your device (e.g., <code>WatchDog.exe</code>).
+                                        A native window will open providing the dashboard and scan controls.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="card h-100 p-3 shadow-sm">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="badge bg-primary text-white rounded-3 fs-5">4</div>
+                                <div>
+                                    <h5 class="mb-1 fw-semibold">Find Your IPv4 Address</h5>
+                                    <p class="mb-2 text-muted">
+                                        Open a command prompt and run the following command to locate your device's IPv4 address:
+                                    </p>
+                                    <pre class="bg-secondary bg-opacity-10 p-2 rounded" style="margin:0; overflow:auto;"><code>ipconfig</code></pre>
+                                    <p class="small text-muted mt-2 mb-0">
+                                        Copy the IPv4 address for the network interface connected to the target LAN.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="card h-100 p-3 shadow-sm">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="badge bg-primary text-white rounded-3 fs-5">5</div>
+                                <div>
+                                    <h5 class="mb-1 fw-semibold">Set the Target CIDR</h5>
+                                    <p class="mb-2 text-muted">
+                                        In the dashboard's <strong>Target CIDR</strong> field you will see a template like:
+                                    </p>
+                                    <pre class="bg-secondary bg-opacity-10 p-2 rounded" style="margin:0; overflow:auto;"><code>192.168.100.1.0/24</code></pre>
+                                    <p class="small text-muted mt-2 mb-0">
+                                        Replace the first portion with your copied IPv4 address (before the <code>/24</code>) so the CIDR reflects your network.
+                                        Example: if your IPv4 is <code>192.168.1.42</code>, use <code>192.168.1.42/24</code>.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="card h-100 p-3 shadow-sm">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="badge bg-primary text-white rounded-3 fs-5">6</div>
+                                <div>
+                                    <h5 class="mb-1 fw-semibold">Start Scanning</h5>
+                                    <p class="mb-2 text-muted">
+                                        Click <strong>Scan Network</strong> in the WatchDog dashboard. The app will perform discovery and scanning across
+                                        the specified CIDR and present results in the dashboard when complete.
+                                    </p>
+                                    <p class="small text-muted mb-0">
+                                        Results include discovered hosts, open ports, hostnames, MAC addresses, and detected security issues.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="alert alert-info mb-0" role="alert">
+                            <strong>Tip:</strong> Scans run locally on your device. No scan data is uploaded unless you explicitly export or send a report.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-5">
+                <div class="card p-4 shadow-sm h-100">
+                    <h5 class="fw-semibold">Quick Reference</h5>
+                    <ul class="list-unstyled mt-3 mb-0">
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Launcher: <code>WatchDog.exe</code></li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Find IP: <code>ipconfig</code></li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>CIDR example: <code>192.168.100.25/24</code></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Download Section -->
+    <section id="download" class="py-5">
+    <div class="container text-center">
+        <h2 class="fw-bold">Download WatchDog <small class="text-muted">v1.4</small></h2>
+        <p class="mt-3" style="margin-bottom: 0px;">
+            Get the official Installer setup for WatchDog v1.4 and secure your IoT environment today.
+        </p>
+        <div class="d-flex flex-column flex-sm-row justify-content-center align-items-center gap-3" style="margin-top: 1rem;">
+            <a class="btn btn-primary btn-lg" href="#" role="button" aria-label="Download WatchDog v1.4">
+                <i class="bi bi-download me-2"></i>Download Setup v1.4
+            </a>
+        </div>
+    </div>
+        <style>
+            #download {
+                background: linear-gradient(to bottom right, #f9f8fa, #e9ecef);
+            }
+        </style>
+</section>
+
+
+    <script>
+        javascript:(function(){
+    if(document.getElementById('wd-install-note')) return;
+    var n=document.createElement('div');
+    n.id='wd-install-note';
+    n.setAttribute('role','note');
+    n.style.cssText = 'display:inline-block;background:#fff3cd;border:1px solid #ffeeba;color:#856404;padding:.45rem .7rem;border-radius:.35rem;font-weight:600;margin-top:.6rem;box-shadow:0 4px 12px rgba(0,0,0,.04);font-size:.95rem';
+    n.textContent = 'Available for laptops and desktop computers only.';
+    var h=document.querySelector('#download .container p');
+    if(h) h.parentNode.insertBefore(n, h.nextSibling);
+})();
+    </script>
+
+
+<!-- ===============================
+        WatchDog Footer Section
+================================== -->
+<footer class="watchdog-footer text-light pt-5 pb-4">
+    <div class="container">
+
+        <div class="row g-4">
+
+            <!-- Brand / About -->
+            <div class="col-lg-4 col-md-6">
+                <div class="footer-brand">
+                    <div class="d-flex align-items-center gap-2">
+                        <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='%232563eb'%3E%3Cpath%20d='M12%202L1%207v6c0%205%204%209%2011%209s11-4%2011-9V7L12%202z'/%3E%3C/svg%3E"
+                             width="40" height="40" class="d-inline-block align-text-top" style="margin-top: -16px;" alt="WatchDog Logo">
+                        <h3 class="fw-bold mb-3">WatchDog</h3>
+                    </div>
+                    <p class="text-white-50 mb-0">
+                        A lightweight, fast, and secure IoT network scanner built to
+                        discover vulnerabilities and provide real-time insights into your devices.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="col-lg-2 col-md-6 ms-lg-auto">
+                <h6 class="fw-semibold mb-3">Features</h6>
+                <ul class="list-unstyled footer-links">
+                    <li>Device Discovery</li>
+                    <li>Port Scanning</li>
+                    <li>Security Insights</li>
+                    <li>Live Dashboard</li>
+                </ul>
+            </div>
+
+            <!-- Solutions -->
+            <div class="col-lg-2 col-md-6">
+                <h6 class="fw-semibold mb-3">Solutions</h6>
+                <ul class="list-unstyled footer-links">
+                    <li>Home Networks</li>
+                    <li>IoT Devices</li>
+                    <li>Small Offices</li>
+                    <li>Security Monitoring</li>
+                </ul>
+            </div>
+
+            <!-- Supported -->
+            <div class="col-lg-2 col-md-6">
+                <h6 class="fw-semibold mb-3">Supported</h6>
+                <ul class="list-unstyled footer-links">
+                    <li>Windows</li>
+                    <li>Local Networks</li>
+                    <li>IPv4 Scanning</li>
+                    <li>Export Reports</li>
+                </ul>
+            </div>
+
+            <!-- Developer Highlight -->
+            <div class="col-lg-4 col-md-6 mt-4 mt-lg-0">
+                <div class="developer-box p-4 rounded-4">
+                    <h6 class="fw-bold text-primary mb-1">Developed By</h6>
+                    <h4 class="fw-bold mb-2">Haseeb Anjum</h4>
+                    <p class="text-white-50 small mb-3">
+                        Creator of WatchDog — delivering high-performance network tools with precision and security.
+                    </p>
+<a href="https://www.linkedin.com/in/haseebanjum2611/" target="_blank" class="btn btn-outline-primary btn-sm dev-btn">
+    <i class="bi bi-linkedin me-1"></i> Connect on LinkedIn
+</a>
+
+<div class="btn-group ms-2">
+    <button type="button"
+            class="btn btn-outline-primary btn-sm dev-btn dropdown-toggle"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+            aria-label="Email WatchDog">
+        <i class="bi bi-envelope-fill me-1"></i> E-mail
+    </button>
+
+    <ul class="dropdown-menu dropdown-menu-end shadow-sm rounded-3 py-2" role="menu" aria-label="More email options"
+        style="border:1px solid rgba(13,110,253,0.06); background: rgba(255,255,255,0.98); min-width: 220px;">
+        <li>
+            <a role="menuitem" class="dropdown-item d-flex align-items-start gap-2 text-dark py-2 px-3"
+               target="_blank" rel="noopener noreferrer"
+               href="https://mail.google.com/mail/?view=cm&fs=1&to=haseebanjum2611@gmail.com"
+               aria-label="Open contact in Gmail">
+                <i class="bi bi-envelope-fill text-primary fs-5" aria-hidden="true"></i>
+                <div class="text-start">
+                    <div class="fw-semibold">Open in Gmail</div>
+                    <small class="text-muted">Compose via Gmail</small>
+                </div>
+            </a>
+        </li>
+        <li>
+            <a role="menuitem" class="dropdown-item d-flex align-items-start gap-2 text-dark py-2 px-3"
+               target="_blank" rel="noopener noreferrer"
+               href="https://outlook.live.com/owa/?path=/mail/action/compose&to=haseebanjum2611@gmail.com"
+               aria-label="Open contact in Outlook web">
+                <i class="bi bi-box-arrow-up-right text-primary fs-5" aria-hidden="true"></i>
+                <div class="text-start">
+                    <div class="fw-semibold">Open in Outlook (web)</div>
+                    <small class="text-muted">Compose via Outlook.com</small>
+                </div>
+            </a>
+        </li>
+        <li>
+            <a role="menuitem" class="dropdown-item d-flex align-items-start gap-2 text-dark py-2 px-3"
+               href="mailto:haseebanjum2611@gmail.com" aria-label="Open contact in default mail app">
+                <i class="bi bi-mailbox text-primary fs-5" aria-hidden="true"></i>
+                <div class="text-start">
+                    <div class="fw-semibold">Open in Default Mail App</div>
+                    <small class="text-muted">Use your system mail client</small>
+                </div>
+            </a>
+        </li>
+    </ul>
+</div>
+                </div>
+            </div>
+        </div>
+
+        <hr class="border-secondary mt-5 mb-3">
+
+        <div class="d-flex flex-column flex-sm-row justify-content-between text-white-50 small">
+            <span>&copy; 2025 WatchDog. All rights reserved.</span>
+            <span class="mt-2 mt-sm-0">Designed & Developed by <strong class="text-light">Haseeb Anjum</strong></span>
+        </div>
+    </div>
+</footer>
+
+    <!-- Bootstrap JS bundle (includes Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- GLightbox JS (From CloudFlare)-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.3.1/js/glightbox.min.js"></script>
+
+    <!-- GLightbox JS (From JSDeliver)-->
+    <script src="https://cdn.jsdelivr.net/npm/glightbox@3.3.1/dist/js/glightbox.min.js"></script>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@latest/swiper-bundle.min.js"></script>
+
+    <!-- ImagesLoaded JS -->
+    <script src="https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js"></script>
+
+    <!-- Minified Isotope JS (From unpkg.com) -->
+    <script src="https://unpkg.com/isotope-layout@3/dist/isotope.pkgd.min.js"></script>
+
+    <!-- UnMinified Isotope JS (From unpkg.com) -->
+    <script src="https://unpkg.com/isotope-layout@3/dist/isotope.pkgd.js"></script>
+
+    <!-- Minified Isotope JS (From jsDelivr) -->    
+    <script src="https://cdn.jsdelivr.net/npm/isotope-layout@3.0.6/dist/isotope.pkgd.min.js"></script>
+
+    <!-- FontAwesome JS -->
+   <script type="module" src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/js/all.min.js"></script> 
+
+
+    <!-- Main JS File -->
+    <script src="assets/js/main.js" defer></script>
+
+</body>
+</html>

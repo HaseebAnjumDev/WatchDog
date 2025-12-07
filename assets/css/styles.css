@@ -1,0 +1,887 @@
+/*--------------------------------------------------------------
+# Root Variables
+--------------------------------------------------------------*/
+:root{
+--brand-1: #2563eb;
+--brand-2: #7c3aed;
+--nav-text: #283347;
+--nav-strong: #061025;
+}
+
+/* Logo Image */
+.logo {
+    height: 40px;
+    width: auto;
+}
+
+/* Body Smooth Scroll */
+body {
+    scroll-behavior: smooth;
+}
+
+/* Cards */
+.card {
+    border-radius: 12px;
+    transition: 0.3s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/*--------------------------------------------------------------
+# Navigation Bar Styles
+--------------------------------------------------------------*/
+
+.nav-link {
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    color: #0d6efd !important;
+}
+
+/* Navbar base */
+.navbar {
+background: white;
+border-bottom: 1px solid rgba(37,99,235,0.08);
+padding: .5rem 1rem;
+}
+
+/* New variable-driven color approach for toggler and bars */
+.navbar {
+--toggler-bg: linear-gradient(180deg, rgba(250,250,255,0.98), rgba(245,243,255,0.95));
+--toggler-border: rgba(124,58,237,0.14);       /* soft purple border */
+--toggler-bar-base: linear-gradient(90deg,#475569 0%, #94a3b8 100%); /* muted slate highlight */
+--toggler-bar-accent: linear-gradient(90deg,#06b6d4 0%, #7c3aed 100%); /* cyan -> purple accent on hover/active */
+--toggler-focus-ring: rgba(99,102,241,0.14);   /* cool indigo focus ring */
+--toggler-shadow: rgba(9,10,11,0.04);
+}
+
+/* Brand text styling: modern, unique gradient + tight tracking */
+.brand-text {
+font-family: 'Montserrat', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+font-weight: 700;
+font-size: 1.5rem;
+letter-spacing: .6px;
+background: linear-gradient(90deg, #2563eb 0%, #7c3aed 100%);
+-webkit-background-clip: text;
+background-clip: text;
+color: transparent;
+display: inline-flex;
+align-items: center;
+vertical-align: middle;
+/* increase line-height and add a tiny bottom padding so descenders (eg. "g") aren't clipped */
+line-height: 1.2;
+}
+
+/* Logo polish */
+.navbar-brand img {
+border-radius: 8px;
+filter: drop-shadow(0 6px 18px rgba(37,99,235,0.14));
+}
+
+/* spacing and alignment for nav items */
+.navbar .nav-item {
+margin: 0 .35rem;
+position: relative;
+}
+
+/* primary link style: rounded, subtle glass bg, clean typography */
+.navbar .nav-link {
+color: var(--nav-text) !important;
+font-weight: 600;
+padding: .5rem .9rem;
+border: none !important;
+border-radius: 10px !important;
+background: transparent !important;
+position: relative;
+overflow: visible;
+transition: color .16s ease, transform .12s ease, background .12s ease, box-shadow .12s ease;
+text-decoration: none;
+-webkit-font-smoothing:antialiased;
+}
+
+/* animated gradient underline (pseudo element) */
+.navbar .nav-link::after{
+content: "";
+position: absolute;
+left: 14%;
+right: 14%;
+bottom: 6px;
+height: 3px;
+border-radius: 3px;
+background: linear-gradient(90deg, var(--brand-1), var(--brand-2));
+transform: scaleX(0);
+transform-origin: center;
+opacity: 0;
+transition: transform .28s cubic-bezier(.2,.9,.2,1), opacity .18s ease;
+}
+
+/* hover & focus: subtle elevation and reveal underline */
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+color: var(--nav-strong) !important;
+background: linear-gradient(180deg, rgba(37,99,235,0.035), rgba(124,58,237,0.02)) !important;
+box-shadow: 0 8px 22px rgba(37,99,235,0.05) !important;
+transform: translateY(-2px);
+}
+
+.navbar .nav-link:hover::after,
+.navbar .nav-link:focus::after{
+transform: scaleX(1);
+opacity: 1;
+}
+
+/* active link: stronger presence, extended underline */
+.navbar .nav-link.active{
+color: var(--nav-strong) !important;
+font-weight: 700;
+background: linear-gradient(90deg, rgba(37,99,235,0.06), rgba(124,58,237,0.04)) !important;
+box-shadow: 0 12px 36px rgba(37,99,235,0.06) !important;
+}
+
+.navbar .nav-link.active::after{
+left: 8%;
+right: 8%;
+height: 4px;
+transform: scaleX(1);
+opacity: 1;
+}
+
+/* accessible focus ring for keyboard users */
+.navbar .nav-link:focus-visible{
+outline: none;
+box-shadow: 0 0 0 4px rgba(37,99,235,0.08), 0 10px 30px rgba(37,99,235,0.04) !important;
+border-radius: 10px !important;
+}
+
+/* Slightly stronger borders and spacing for desktop nav items */
+@media (min-width: 992px) {
+.nav-link { border: 1px solid rgba(15,23,42,0.03); margin-left: .35rem; margin-right: .35rem; }
+.nav-link:hover { border-color: rgba(37,99,235,0.12); }
+}
+
+/* mobile adjustments: larger hit area, remove underline to reduce clutter */
+@media (max-width: 991.98px) {
+.navbar .nav-link {
+    display: block;
+    padding: .75rem .9rem;
+    border-radius: 10px !important;
+}
+/* keep the animated underline on narrow screens too (allows hover on non-touch narrow devices) */
+.navbar .nav-link::after { 
+    left: 8%;
+    right: 8%;
+    bottom: 8px;
+}
+}
+
+/* Nav menu container (when collapsed/expanded) */
+.navbar-collapse {
+transition: all .18s ease;
+}
+
+/* On small screens make the collapsed menu look elevated and distinct */
+@media (max-width: 991.98px) {
+.navbar-collapse {
+    margin-top: .5rem;
+    background: rgba(255,255,255,0.98);
+    border: 1px solid rgba(15,23,42,0.04);
+    box-shadow: 0 10px 40px rgba(15,23,42,0.06);
+    border-radius: 12px;
+    padding: .65rem;
+}
+
+.navbar-collapse .nav-link {
+    display: block;
+    margin: .25rem 0;
+    border-radius: 8px;
+}
+}
+
+/* Primary download button visual improvements */
+.nav-btn {
+padding: .45rem 1rem;
+border-radius: 10px;
+box-shadow: 0 10px 28px rgba(37,99,235,0.14);
+font-weight: 700;
+border: 1px solid rgba(37,99,235,0.14);
+background: linear-gradient(90deg,#2563eb,#7c3aed);
+color: #fff !important;
+transition: transform .12s ease, box-shadow .12s ease, filter .12s ease, opacity .12s ease;
+-webkit-tap-highlight-color: transparent;
+display: inline-flex;
+align-items: center;
+gap: .5rem;
+}
+
+/* nav-btn hover / focus */
+.nav-btn:hover,
+.nav-btn:focus {
+transform: translateY(-2px);
+box-shadow: 0 18px 48px rgba(37,99,235,0.18);
+filter: brightness(1.03);
+text-decoration: none;
+outline: none;
+}
+
+/* nav-btn active (pressed) */
+.nav-btn:active {
+transform: translateY(0.6px) scale(.997);
+box-shadow: 0 6px 20px rgba(37,99,235,0.12);
+transition: transform .06s ease, box-shadow .06s ease;
+}
+
+.nav-btn:focus-visible {
+box-shadow: 0 0 0 6px rgba(37,99,235,0.10), 0 14px 40px rgba(37,99,235,0.14);
+border-color: rgba(37,99,235,0.22);
+}
+
+.nav-btn[disabled],
+.nav-btn.disabled {
+opacity: .55;
+pointer-events: none;
+transform: none;
+box-shadow: none;
+}
+
+/* Navbar toggler and icon */
+.navbar-toggler {
+width: 48px;
+height: 48px;
+border-radius: 12px;
+border: 1px solid var(--toggler-border);
+display: flex;
+align-items: center;
+justify-content: center;
+transition: background .12s ease, border-color .12s ease, transform .08s ease, box-shadow .12s ease;
+background: var(--toggler-bg);
+margin-left: .5rem;
+box-shadow: 0 6px 18px var(--toggler-shadow);
+padding: 0;
+-webkit-tap-highlight-color: transparent;
+}
+
+/* Hovered state: warmer accent and stronger border */
+.navbar-toggler:hover {
+background: linear-gradient(180deg, rgba(250,252,255,1), rgba(245,243,255,0.98));
+border-color: rgba(6,182,212,0.18); /* subtle cyan on hover */
+transform: translateY(-2px);
+box-shadow: 0 14px 36px rgba(6,182,212,0.08);
+}
+
+/* Pressed / active visual feedback */
+.navbar-toggler:active {
+transform: translateY(1px) scale(.995);
+box-shadow: 0 6px 14px rgba(6,182,212,0.06);
+transition: transform .05s ease, box-shadow .05s ease;
+}
+
+.navbar-toggler:focus {
+outline: none;
+}
+
+/* Focus-visible: clear accessible ring using variable */
+.navbar-toggler:focus-visible {
+box-shadow: 0 0 0 6px var(--toggler-focus-ring), 0 12px 36px rgba(37,99,235,0.06);
+border-color: rgba(124,58,237,0.22);
+}
+
+/* Toggler icon container */
+.toggler-icon {
+width: 22px;
+height: 16px;
+position: relative;
+display: inline-block;
+transition: transform .22s cubic-bezier(.2,.9,.2,1);
+}
+
+/* Use rounded pill bars with layered gradient to create an "inner" highlight */
+.toggler-icon span {
+position: absolute;
+left: 0;
+right: 0;
+height: 3px;
+border-radius: 999px;
+background: var(--toggler-bar-base);
+transition: transform .25s ease, opacity .25s ease, background .16s ease, box-shadow .12s ease;
+box-shadow: 0 2px 6px rgba(15,23,42,0.06), inset 0 1px 0 rgba(255,255,255,0.06);
+will-change: transform, opacity, background;
+}
+
+.toggler-icon span:nth-child(1) { top: 0; }
+.toggler-icon span:nth-child(2) { top: 6.5px; }
+.toggler-icon span:nth-child(3) { bottom: 0; }
+
+/* Hover emphasis: bars shift to accent gradient and gain a subtle glow */
+.navbar-toggler:hover .toggler-icon span {
+background: var(--toggler-bar-accent);
+box-shadow: 0 4px 14px rgba(124,58,237,0.12), inset 0 1px 0 rgba(255,255,255,0.06);
+transform: translateY(0);
+}
+
+/* When focused via keyboard keep a softer accent to avoid noisy flicker */
+.navbar-toggler:focus-visible .toggler-icon span {
+background: linear-gradient(90deg,#7c3aed 0%, #34d1d1 100%);
+box-shadow: 0 6px 20px rgba(99,102,241,0.10);
+}
+
+/* When the collapse is open: animate toggler into a crisp "X" using accent colors */
+.navbar-toggler[aria-expanded="true"] .toggler-icon span:nth-child(1) {
+transform: translateY(6.5px) rotate(45deg);
+background: var(--toggler-bar-accent);
+box-shadow: 0 6px 18px rgba(124,58,237,0.14);
+}
+.navbar-toggler[aria-expanded="true"] .toggler-icon span:nth-child(2) {
+opacity: 0;
+transform: scaleX(.6);
+}
+.navbar-toggler[aria-expanded="true"] .toggler-icon span:nth-child(3) {
+transform: translateY(-6.5px) rotate(-45deg);
+background: var(--toggler-bar-accent);
+box-shadow: 0 6px 18px rgba(124,58,237,0.14);
+}
+
+/* Slightly lift the toggler when open to indicate active state */
+.navbar-toggler[aria-expanded="true"] {
+transform: translateY(-1px) scale(1.02);
+box-shadow: 0 16px 48px rgba(99,102,241,0.10);
+border-color: rgba(6,182,212,0.18);
+}
+
+/*--------------------------------------------------------------
+# Hero Section Styles
+--------------------------------------------------------------*/
+
+/* Keep hero section layout compatible with Bootstrap rows/columns for proper stacking */
+.hero {
+    padding-top: 140px;
+    padding-bottom: 60px;
+    background: linear-gradient(135deg, color-mix(in srgb, #2c00f8, transparent 95%), color-mix(in srgb, #1b1535, transparent 97%));
+    position: relative;
+    overflow: hidden;
+    min-height: clamp(500px, 70vh, 900px); /* responsive */
+}
+
+@media (max-width: 1199px) {
+.hero {
+padding-top: 120px;
+padding-bottom: 40px;
+}
+}
+
+/* ensure the inner row centers its columns vertically on larger screens */
+.hero .row {
+    align-items: center;
+    min-height: auto !important;
+}
+
+/* keep image wrapper positioned relative for absolute badges */
+.hero .hero-image-wrapper {
+position: relative;
+text-align: center;
+}
+
+/* visual treatment for the hero image */
+.hero .hero-image-wrapper .hero-image {
+border: 1px solid rgba(15,23,42,0.04);
+border-radius: 20px;
+box-shadow: 0 20px 60px color-mix(in srgb, #2a2541, transparent 85%);
+transform: perspective(1000px) rotateY(-5deg) rotateX(5deg);
+transition: transform 0.3s ease;
+max-width: 100%;
+height: auto;
+}
+
+.hero .hero-image-wrapper .hero-image:hover {
+border: 2px solid #2563eb;
+transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
+}
+
+/* floating badges positioned relative to the image wrapper */
+.hero .hero-image-wrapper .floating-badges {
+position: absolute;
+top: 50%;
+right: -40px;
+transform: translateY(-50%);
+display: flex;
+flex-direction: column;
+gap: 1.5rem;
+z-index: 2;
+}
+
+/* responsive adjustments: badges move under the image and layout stacks correctly */
+@media (max-width: 992px) {
+.hero .hero-image-wrapper .floating-badges {
+position: static;
+flex-direction: row;
+justify-content: center;
+transform: none;
+margin-top: 2rem;
+margin-bottom: 2rem;
+gap: 1rem;
+}
+}
+
+@media (max-width: 768px) {
+.hero .hero-image-wrapper .floating-badges {
+position: static;
+flex-direction: column;
+justify-content: center;
+transform: none;
+margin-top: 2rem;
+margin-bottom: 2rem;
+gap: 1rem;
+}
+}
+
+.hero .hero-image-wrapper .floating-badges .badge-item {
+background-color: #ffffff;
+padding: 1rem 1.25rem;
+border-radius: 50px;
+box-shadow: 0 8px 30px color-mix(in srgb, #2a2541, transparent 90%);
+border: 2px solid color-mix(in srgb, #2c00f8, transparent 80%);
+display: flex;
+align-items: center;
+gap: 0.75rem;
+white-space: nowrap;
+transition: all 0.3s ease;
+}
+
+.hero .hero-image-wrapper .floating-badges .badge-item:hover {
+transform: translateX(5px);
+border-color: #2c00f8;
+}
+
+@media (max-width: 992px) {
+.hero .hero-image-wrapper .floating-badges .badge-item:hover {
+transform: translateY(-5px);
+}
+}
+
+.hero .hero-image-wrapper .floating-badges .badge-item i {
+color: #2c00f8;
+font-size: 1.25rem;
+}
+
+.hero .hero-image-wrapper .floating-badges .badge-item span {
+color: #2a2541;
+font-weight: 600;
+font-size: 0.9rem;
+}
+
+@media (max-width: 576px) {
+.hero .hero-image-wrapper .floating-badges .badge-item {
+padding: 0.75rem 1rem;
+}
+
+.hero .hero-image-wrapper .floating-badges .badge-item span {
+font-size: 0.8rem;
+}
+}
+
+/* ensure columns reorder and stack correctly on smaller screens */
+@media (max-width: 992px) {
+.hero .row .col-lg-6:first-child {
+order: 1;
+margin-bottom: 3rem;
+}
+
+.hero .row .col-lg-6:last-child {
+order: 0;
+}
+}
+
+
+.hero-title {
+font-family: "Montserrat", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+font-weight: 800;
+letter-spacing: -0.02em;
+line-height: 1.03;
+margin-bottom: 0.6rem;
+padding-bottom: 0.2rem;
+font-size: 2.1rem;
+background: linear-gradient(90deg,
+#1b1535 0%,
+#1b1535 15%,
+#2563eb 50%,
+#1b1535 85%,
+#1b1535 100%
+);
+-webkit-background-clip: text;
+background-clip: text;
+color: transparent;
+text-wrap: balance;
+}
+
+@media (min-width: 992px) {
+.hero-title { font-size: 3rem; }
+}
+
+.hero-title .accent {
+background: none!important;
+-webkit-background-clip: text;
+background-clip: text;
+color: transparent;
+}
+
+.hero-lead {
+max-width: 46ch;
+color: rgba(42, 37, 65, 0.88);
+font-size: 1.03rem;
+font-weight: 500;
+margin-bottom: 1.25rem;
+text-wrap: balance;
+}
+
+.hero-cta {
+display: inline-flex;
+align-items: center;
+gap: 0.5rem;
+padding: 0.72rem 1.35rem;
+border-radius: 12px;
+border: none;
+background: linear-gradient(90deg, #2c00f8 0%, #2563eb 100%);
+box-shadow: 0 12px 36px rgba(44,0,248,0.12), 0 6px 12px rgba(37,99,235,0.06);
+transition: transform .18s cubic-bezier(.2,.9,.2,1), box-shadow .18s ease, filter .12s ease;
+font-weight: 600;
+color: #fff;
+}
+
+.hero-cta:hover,
+.hero-cta:focus {
+transform: translateY(-4px);
+box-shadow: 0 20px 50px rgba(44,0,248,0.18);
+filter: saturate(1.06);
+outline: none;
+}
+
+.hero-cta:active {
+transform: translateY(-2px) scale(.997);
+}
+
+.hero-cta:focus-visible {
+box-shadow: 0 20px 50px rgba(44,0,248,0.18), 0 0 0 4px rgba(37,99,235,0.12);
+}
+
+/* Small-screen spacing tweaks */
+@media (max-width: 576px) {
+.hero-title { font-size: 1.7rem; }
+.hero-lead { max-width: 100%; }
+.hero-cta { width: 100%; justify-content: center; }
+}
+
+/*--------------------------------------------------------------
+# About Section Styles
+--------------------------------------------------------------*/
+
+#about { background: linear-gradient(180deg, #f8fbff 0%, #ffffff 60%); }
+            .about-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center; }
+            #about .about-card { background: #fff; border-radius: 14px; box-shadow: 0 8px 30px rgba(37, 99, 235, .08); overflow: hidden; }
+            #about .accent-badge { display:inline-flex; align-items:center; gap:.5rem; background: rgba(38,99,235,.08); color:#2540d6; padding:.45rem .75rem; border-radius:999px; font-weight:600; font-size:.9rem; }
+            #about .feature-item { display:flex; gap:1rem; align-items:flex-start; padding:.8rem 0; border-bottom:1px solid rgba(15,23,42,.03); }
+            #about .feature-item:last-child { border-bottom:0; }
+            #about .feature-icon { width:48px; height:48px; flex:0 0 48px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#e9f0ff, #eef7ff); color:#2540d6; font-size:1.25rem; box-shadow: inset 0 -6px 18px rgba(37,99,235,.04); }
+            #about .about-cta { margin-top:1.25rem; }
+            @media (min-width: 768px) {
+                .about-grid { gap:2.5rem; }
+            }
+
+/*--------------------------------------------------------------
+
+
+/*--------------------------------------------------------------
+# Footer Section Styles
+--------------------------------------------------------------*/
+
+    /* ---------- Footer base ---------- */
+    .watchdog-footer {
+        background: #ffffff;             /* light background */
+        color: #212529;                 /* dark text for contrast */
+        position: relative;
+        overflow: hidden;
+        padding-top: 3rem;
+        padding-bottom: 1.5rem;
+    }
+
+    .watchdog-footer .container {
+        position: relative;
+        z-index: 2; /* keep content above glow */
+    }
+
+    /* ---------- Animated subtle glow (light) ---------- */
+    .watchdog-footer:before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle at center,
+    rgba(0, 119, 255, 0.12),
+    rgba(0, 225, 255, 0.10),
+    transparent 70%
+);
+        animation: rotateGlow 25s linear infinite;
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    @keyframes rotateGlow {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+
+    /* ---------- Brand / About ---------- */
+    .watchdog-footer .footer-brand h3 {
+        color: #0d1b2a; /* darker than body text for emphasis */
+        margin-bottom: 0.5rem;
+        line-height: 1.05;
+    }
+
+    .watchdog-footer .footer-brand p {
+        color: #5c6b73; /* muted dark */
+        margin-bottom: 0;
+        font-size: 0.95rem;
+    }
+
+    /* ---------- Headings in columns ---------- */
+    .watchdog-footer h6,
+    .watchdog-footer .fw-semibold {
+        color: #0d1b2a;
+        font-weight: 600;
+    }
+
+    /* ---------- Footer links ---------- */
+    .footer-links {
+        padding-left: 0;
+        margin: 0;
+        list-style: none;
+    }
+
+    .footer-links li {
+        margin-bottom: 0.5rem;
+        color: #6c757d;                  /* muted gray for light theme */
+        text-decoration: none;
+        transition: all 0.25s ease;
+        font-size: 0.95rem;
+        cursor: default;
+    }
+
+    .footer-links li:hover,
+    .footer-links li:focus {
+        color: #0d6efd;                  /* Bootstrap primary blue on hover */
+        padding-left: 4px;
+        cursor: default;
+    }
+
+    /* ---------- Developer box ---------- */
+    .developer-box {
+        background: rgba(255,255,255,0.9);    /* slightly translucent white */
+        border: 1px solid rgba(13,110,253,0.06);
+        backdrop-filter: blur(3px);
+        box-shadow: 0 6px 18px rgba(33,37,41,0.06);
+        transition: transform .3s ease, box-shadow .3s ease;
+        color: #212529;
+    }
+
+    .developer-box h6,
+    .developer-box h4 {
+        color: #0d1b2a;
+    }
+
+    .developer-box p {
+        color: #5c6b73;
+        margin-bottom: 1rem;
+    }
+
+    .developer-box:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 34px rgba(13,110,253,0.12);
+    }
+
+    /* ---------- Buttons inside footer ---------- */
+    .dev-btn {
+        border-width: 1px;
+        border-style: solid;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: .35rem .6rem;
+        font-size: .85rem;
+        border-radius: .35rem;
+        transition: transform .2s ease, box-shadow .2s ease;
+        color: #0d6efd;
+        background: transparent;
+        border-color: rgba(13,110,253,0.15);
+    }
+
+    .dev-btn i {
+        font-size: 1rem;
+        line-height: 1;
+    }
+
+    .dev-btn:hover,
+    .dev-btn:focus {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 18px rgba(13,110,253,0.12);
+        text-decoration: none;
+    }
+
+    /* For better contrast if button uses btn-outline-primary classes */
+    .watchdog-footer .btn-outline-primary {
+        color: #0d6efd;
+        border-color: rgba(13,110,253,0.15);
+        background: transparent;
+    }
+
+    .watchdog-footer .btn-outline-primary:hover,
+    .watchdog-footer .btn-outline-primary:focus {
+        background: rgba(13,110,253,0.06);
+        border-color: rgba(13,110,253,0.25);
+    }
+
+    /* ---------- Footer divider and bottom text ---------- */
+    hr.border-secondary {
+        border: 0;
+        height: 1px;
+        background: rgba(33,37,41,0.08);
+        margin-top: 2rem;
+        margin-bottom: 1rem;
+    }
+
+    .watchdog-footer .text-white-50 {
+        /* override bootstrap utility within footer context */
+        color: #6c757d !important; /* muted gray in light theme */
+    }
+
+    .watchdog-footer .text-light {
+        color: #212529 !important; /* dark instead of light */
+    }
+
+    .watchdog-footer small,
+    .watchdog-footer .small {
+        color: #6c757d;
+        font-size: .875rem;
+    }
+
+    /* ---------- Icons (bootstrap icons) ---------- */
+    .watchdog-footer .bi {
+        vertical-align: -.125em;
+        margin-right: .25rem;
+        color: #0d6efd;
+    }
+
+    /* ---------- Spacing helpers ---------- */
+    .watchdog-footer .mb-0 {
+        margin-bottom: 0 !important;
+    }
+
+    /* ---------- Responsive adjustments ---------- */
+    @media (max-width: 768px) {
+        .watchdog-footer {
+            padding-top: 2rem;
+            padding-bottom: 1.5rem;
+        }
+
+        .developer-box {
+            margin-top: 1rem;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .footer-brand h3 {
+            font-size: 1.6rem;
+        }
+
+        .developer-box {
+            text-align: center;
+        }
+
+        .developer-box .dev-btn {
+            justify-content: center;
+            width: 100%;
+        }
+
+            /* Add vertical gap between LinkedIn and Email buttons when stacked */
+    .developer-box .btn-group {
+        margin-top: 1rem;
+    }
+
+    }
+
+    /* Ensure links remain accessible (focus outline) */
+    .watchdog-footer a:focus {
+        outline: 3px solid rgba(13,110,253,0.12);
+        outline-offset: 2px;
+        text-decoration: none;
+    }
+
+    /* -----------------------------
+   Structured Footer Layout (LG+)
+----------------------------- */
+@media (min-width: 992px) {
+    /* Make row a flex container */
+    .watchdog-footer .row.g-4 {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+    }
+
+    /* Left side: Brand + Developer box stacked vertically */
+    .watchdog-footer .col-lg-4:first-child,
+    .watchdog-footer .col-lg-4.mt-4.mt-lg-0 {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 2rem; /* space between brand and developer box */
+        max-width: 40%; /* optional, keeps left side narrower */
+    }
+
+    /* Right side: Features / Solutions / Supported */
+    .watchdog-footer .col-lg-2 {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        margin-left: 2rem; /* space between left and right */
+    }
+
+    /* Optional: even spacing between right-side columns */
+    .watchdog-footer .col-lg-2 + .col-lg-2 {
+        margin-left: 1rem;
+    }
+}
+
+
+/* ---------- Dropdown positioning & animation ---------- */
+
+/* Base animation + positioning */
+.watchdog-footer .developer-box .dropdown-menu {
+    opacity: 0;
+    transform: translateY(6px);
+    transform-origin: top right;
+    transition: opacity .18s ease-out, transform .18s ease-out;
+    will-change: opacity, transform;
+    z-index: 1050; /* stay above surrounding content */
+}
+
+/* When dropdown is open (Bootstrap adds .show) */
+.watchdog-footer .developer-box .dropdown-menu.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive behavior: keep dropdown nicely aligned on small screens */
+@media (max-width: 576px) {
+    .watchdog-footer .developer-box .dropdown-menu {
+        left: 0;
+        right: 0;
+        min-width: 100%;              /* match button width */
+        margin-top: 0.35rem;          /* small gap under Email button */
+        transform-origin: top center; /* natural animation from the button */
+    }
+}
+
+/*--------------------------------------------------------------
