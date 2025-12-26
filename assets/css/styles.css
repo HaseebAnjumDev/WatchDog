@@ -850,7 +850,7 @@ box-shadow: 0 20px 50px rgba(44,0,248,0.18), 0 0 0 4px rgba(37,99,235,0.12);
         }
 
         .developer-box {
-            text-align: left;
+            text-align: center;
         }
 
         .developer-box .dev-btn {
