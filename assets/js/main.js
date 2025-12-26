@@ -24,6 +24,26 @@ document.querySelectorAll('.nav-link').forEach(link => {
   });
 });
 
+// Back to Top button behavior
+const backToTopBtn = document.getElementById('backToTop');
+if (backToTopBtn) {
+  const toggleBackToTopVisibility = () => {
+    if (window.scrollY > 400) {
+      backToTopBtn.classList.add('back-to-top--visible');
+    } else {
+      backToTopBtn.classList.remove('back-to-top--visible');
+    }
+  };
+
+  window.addEventListener('scroll', toggleBackToTopVisibility);
+  window.addEventListener('load', toggleBackToTopVisibility);
+
+  backToTopBtn.addEventListener('click', (event) => {
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
   /**
    * Init isotope layout and filters
    */
