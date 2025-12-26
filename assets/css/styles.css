@@ -717,20 +717,6 @@ box-shadow: 0 20px 50px rgba(44,0,248,0.18), 0 0 0 4px rgba(37,99,235,0.12);
         transition: color 0.25s ease, transform 0.25s ease;
         font-size: 0.95rem;
         cursor: default;
-        display: flex;
-        align-items: center;
-        gap: 0.35rem;
-    }
-
-    .footer-links li::before {
-        content: "";
-        width: 6px;
-        height: 6px;
-        border-radius: 999px;
-        background: linear-gradient(135deg, #2563eb, #7c3aed);
-        opacity: 0.6;
-        flex-shrink: 0;
-        transform: translateY(1px);
     }
 
     .footer-links li:hover,
@@ -810,7 +796,7 @@ box-shadow: 0 20px 50px rgba(44,0,248,0.18), 0 0 0 4px rgba(37,99,235,0.12);
     hr.border-secondary {
         border: 0;
         height: 1px;
-        background: rgba(33,37,41,0.08);
+        background: rgba(33,37,41,1);
         margin-top: 2rem;
         margin-bottom: 1rem;
     }
