@@ -663,41 +663,25 @@ box-shadow: 0 20px 50px rgba(44,0,248,0.18), 0 0 0 4px rgba(37,99,235,0.12);
 
     /* ---------- Footer base ---------- */
     .watchdog-footer {
-        background: #ffffff;             /* light background */
+        background:
+            radial-gradient(circle at top left, rgba(37,99,235,0.06), transparent 55%),
+            radial-gradient(circle at top right, rgba(124,58,237,0.06), transparent 55%),
+            linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
         color: #212529;                 /* dark text for contrast */
         position: relative;
         overflow: hidden;
         padding-top: 3rem;
         padding-bottom: 1.5rem;
+        border-top: 1px solid rgba(15,23,42,0.06);
+        box-shadow: 0 -10px 30px rgba(15,23,42,0.04);
     }
 
     .watchdog-footer .container {
         position: relative;
-        z-index: 2; /* keep content above glow */
+        z-index: 2; /* keep content above background */
     }
 
-    /* ---------- Animated subtle glow (light) ---------- */
-    .watchdog-footer:before {
-        content: "";
-        position: absolute;
-        top: -50%;
-        left: -50%;
-        width: 200%;
-        height: 200%;
-        background: radial-gradient(circle at center,
-    rgba(0, 119, 255, 0.12),
-    rgba(0, 225, 255, 0.10),
-    transparent 70%
-);
-        animation: rotateGlow 25s linear infinite;
-        z-index: 1;
-        pointer-events: none;
-    }
 
-    @keyframes rotateGlow {
-        from { transform: rotate(0deg); }
-        to { transform: rotate(360deg); }
-    }
 
     /* ---------- Brand / About ---------- */
     .watchdog-footer .footer-brand h3 {
@@ -730,15 +714,29 @@ box-shadow: 0 20px 50px rgba(44,0,248,0.18), 0 0 0 4px rgba(37,99,235,0.12);
         margin-bottom: 0.5rem;
         color: #6c757d;                  /* muted gray for light theme */
         text-decoration: none;
-        transition: all 0.25s ease;
+        transition: color 0.25s ease, transform 0.25s ease;
         font-size: 0.95rem;
         cursor: default;
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+    }
+
+    .footer-links li::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        opacity: 0.6;
+        flex-shrink: 0;
+        transform: translateY(1px);
     }
 
     .footer-links li:hover,
     .footer-links li:focus {
         color: #0d6efd;                  /* Bootstrap primary blue on hover */
-        padding-left: 4px;
+        transform: translateX(3px);
         cursor: default;
     }
 
@@ -852,13 +850,21 @@ box-shadow: 0 20px 50px rgba(44,0,248,0.18), 0 0 0 4px rgba(37,99,235,0.12);
         }
 
         .developer-box {
-            margin-top: 1rem;
+            margin-top: 1.5rem;
         }
     }
 
     @media (max-width: 576px) {
         .footer-brand h3 {
             font-size: 1.6rem;
+        }
+
+        .watchdog-footer .row.g-4 > div {
+            text-align: center;
+        }
+
+        .watchdog-footer .row.g-4 > div:not(:first-child) {
+            margin-top: 0.75rem;
         }
 
         .developer-box {
@@ -870,10 +876,10 @@ box-shadow: 0 20px 50px rgba(44,0,248,0.18), 0 0 0 4px rgba(37,99,235,0.12);
             width: 100%;
         }
 
-            /* Add vertical gap between LinkedIn and Email buttons when stacked */
-    .developer-box .btn-group {
-        margin-top: 1rem;
-    }
+        /* Add vertical gap between LinkedIn and Email buttons when stacked */
+        .developer-box .btn-group {
+            margin-top: 1rem;
+        }
 
     }
 
@@ -885,40 +891,21 @@ box-shadow: 0 20px 50px rgba(44,0,248,0.18), 0 0 0 4px rgba(37,99,235,0.12);
     }
 
     /* -----------------------------
-   Structured Footer Layout (LG+)
------------------------------ */
-@media (min-width: 992px) {
-    /* Make row a flex container */
-    .watchdog-footer .row.g-4 {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: flex-start;
-        justify-content: space-between;
-    }
+       Structured Footer Layout (LG+)
+    ----------------------------- */
+    @media (min-width: 992px) {
+        .watchdog-footer .row.g-4 {
+            align-items: flex-start;
+        }
 
-    /* Left side: Brand + Developer box stacked vertically */
-    .watchdog-footer .col-lg-4:first-child,
-    .watchdog-footer .col-lg-4.mt-4.mt-lg-0 {
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-start;
-        gap: 2rem; /* space between brand and developer box */
-        max-width: 40%; /* optional, keeps left side narrower */
-    }
+        .watchdog-footer .footer-brand {
+            max-width: 360px;
+        }
 
-    /* Right side: Features / Solutions / Supported */
-    .watchdog-footer .col-lg-2 {
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-start;
-        margin-left: 2rem; /* space between left and right */
+        .watchdog-footer .developer-box {
+            height: 100%;
+        }
     }
-
-    /* Optional: even spacing between right-side columns */
-    .watchdog-footer .col-lg-2 + .col-lg-2 {
-        margin-left: 1rem;
-    }
-}
 
 
 /* ---------- Dropdown positioning & animation ---------- */
