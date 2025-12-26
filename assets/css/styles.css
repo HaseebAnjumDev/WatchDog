@@ -592,8 +592,74 @@ box-shadow: 0 20px 50px rgba(44,0,248,0.18), 0 0 0 4px rgba(37,99,235,0.12);
 
 
 /*--------------------------------------------------------------
-# Footer Section Styles
+# FAQ Section Styles
 --------------------------------------------------------------*/
+
+.faq-section {
+    background: radial-gradient(circle at top, rgba(37,99,235,0.10), transparent 55%),
+                linear-gradient(180deg, #f8fafc 0%, #ffffff 55%, #f8fafc 100%);
+}
+
+.faq-accordion .accordion-item {
+    border-radius: 14px;
+    border: 1px solid rgba(15,23,42,0.06);
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(15,23,42,0.04);
+    margin-bottom: 0.9rem;
+    background: #ffffff;
+}
+
+.faq-accordion .accordion-item:last-of-type {
+    margin-bottom: 0;
+}
+
+.faq-accordion .accordion-button {
+    font-weight: 600;
+    color: #0f172a;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+    background: linear-gradient(180deg, rgba(248,250,252,0.9), #ffffff);
+    box-shadow: none;
+}
+
+.faq-accordion .accordion-button:not(.collapsed) {
+    color: #1d3a8a;
+    background: linear-gradient(90deg, rgba(37,99,235,0.08), rgba(124,58,237,0.04));
+    box-shadow: inset 0 -1px 0 rgba(15,23,42,0.05);
+}
+
+.faq-accordion .accordion-button:focus {
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.18);
+    border-color: rgba(37,99,235,0.4);
+}
+
+.faq-accordion .accordion-button::after {
+    filter: hue-rotate(10deg) saturate(1.3);
+}
+
+.faq-accordion .accordion-body {
+    padding: 1rem 1.25rem 1.15rem;
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: #4b5563;
+}
+
+@media (max-width: 576px) {
+    .faq-accordion .accordion-button {
+        padding-left: 1rem;
+        padding-right: 1rem;
+        font-size: 0.98rem;
+    }
+
+    .faq-accordion .accordion-body {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
+
+/*--------------------------------------------------------------
 
     /* ---------- Footer base ---------- */
     .watchdog-footer {
@@ -883,5 +949,3 @@ box-shadow: 0 20px 50px rgba(44,0,248,0.18), 0 0 0 4px rgba(37,99,235,0.12);
         transform-origin: top center; /* natural animation from the button */
     }
 }
-
-/*--------------------------------------------------------------
