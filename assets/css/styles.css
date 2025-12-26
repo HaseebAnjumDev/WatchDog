@@ -41,15 +41,11 @@ body {
     color: #0d6efd !important;
 }
 
-/* Navbar base */
+/* Navbar base + variable-driven colors */
 .navbar {
 background: white;
 border-bottom: 1px solid rgba(37,99,235,0.08);
 padding: .5rem 1rem;
-}
-
-/* New variable-driven color approach for toggler and bars */
-.navbar {
 --toggler-bg: linear-gradient(180deg, rgba(250,250,255,0.98), rgba(245,243,255,0.95));
 --toggler-border: rgba(124,58,237,0.14);       /* soft purple border */
 --toggler-bar-base: linear-gradient(90deg,#475569 0%, #94a3b8 100%); /* muted slate highlight */
@@ -846,7 +842,7 @@ box-shadow: 0 20px 50px rgba(44,0,248,0.18), 0 0 0 4px rgba(37,99,235,0.12);
         }
 
         .watchdog-footer .row.g-4 > div {
-            text-align: center;
+            text-align: left;
         }
 
         .watchdog-footer .row.g-4 > div:not(:first-child) {
@@ -854,7 +850,7 @@ box-shadow: 0 20px 50px rgba(44,0,248,0.18), 0 0 0 4px rgba(37,99,235,0.12);
         }
 
         .developer-box {
-            text-align: center;
+            text-align: left;
         }
 
         .developer-box .dev-btn {
