@@ -1,0 +1,364 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Secure DNS, Filtering, and Egress Control for IoT Networks | WatchDog Blog</title>
+    <meta name="description" content="Most people focus on inbound attacks—open ports, exposed admin panels, and risky services. Those matter. But in modern IoT environments, many compromises become visible first throu..." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://watchdogsecurities.tech/9.html" />
+
+    <link rel="icon" type="image/svg+xml" 
+    href="data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='%232563eb'%3E%3Cpath%20d='M12%202L1%207v6c0%205%204%209%2011%209s11-4%2011-9V7L12%202z'/%3E%3C/svg%3E">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto:wght@400;500;700&family=Montserrat:wght@400;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css">
+
+    <!-- Main CSS File -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg shadow-sm fixed-top" aria-label="Main navigation">
+        <div class="container">
+
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html" aria-current="page">
+                <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='%232563eb'%3E%3Cpath%20d='M12%202L1%207v6c0%205%204%209%2011%209s11-4%2011-9V7L12%202z'/%3E%3C/svg%3E"
+                         width="40" height="40" class="d-inline-block align-text-top" alt="WatchDog Logo">
+                <span class="brand-text">WatchDog</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+                            aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="toggler-icon" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                </span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html#hero">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#tech">Tech Stack</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#how-to-use">How to Use</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="blog.html" aria-current="page">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#faq">FAQs</a></li>
+                    <li class="nav-item">
+                        <a class="btn btn-primary nav-btn ms-3" href="index.html#download">Download</a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+    <header class="blog-hero">
+        <div class="container">
+            <span class="blog-kicker"><i class="bi bi-journal-text" aria-hidden="true"></i> WatchDog Blog</span>
+            <h1 class="display-6 fw-bold mt-3 mb-2 blog-title">Secure DNS, Filtering, and Egress Control for IoT Networks</h1>
+            <p class="lead text-muted mb-0">Most people focus on inbound attacks—open ports, exposed admin panels, and risky services. Those matter. But in modern IoT environments, many compromises become visible first through outbound behavior: unusual domains, unexpected connections, and traffic that doesn’t match a device’s purpose. DNS is where that story often starts.</p>
+        </div>
+    </header>
+
+    <main class="blog-main">
+        <div class="container">
+            <div class="blog-article-wrap">
+<article class="blog-post">
+                        <header class="post-header">
+                            <h2 class="post-title">Secure DNS, Filtering, and Egress Control for IoT Networks</h2>
+                            <div class="post-meta">
+                                <h1 class="display-6 fw-bold mt-3 mb-2 blog-title">Secure DNS, Filtering, and Egress Control for IoT Networks</h1>
+
+                            <h3>Why DNS is a security control (not just a network detail)</h3>
+                            <p>
+                                DNS influences security in three ways:
+                            </p>
+                            <ul>
+                                <li><strong>Detection:</strong> unusual domain lookups can indicate malware, adware, or compromised devices calling home.</li>
+                                <li><strong>Prevention:</strong> blocking known malicious or unnecessary domains can prevent connections before they happen.</li>
+                                <li><strong>Privacy:</strong> controlling resolvers reduces data leakage and helps limit vendor telemetry where appropriate.</li>
+                            </ul>
+                            <p>
+                                The key mindset shift is this: if you can’t fully trust the device, then you shouldn’t fully trust its outbound destinations.
+                                You can still allow what’s needed for functionality, but you can do so intentionally.
+                            </p>
+
+                            <h3>The DNS “blast radius” problem in IoT</h3>
+                            <p>
+                                IoT devices often ship with aggressive cloud dependencies: telemetry, analytics, update checks, and remote management endpoints.
+                                Some of those endpoints are necessary; some are “nice to have” from the vendor’s perspective. If a device is compromised, it may
+                                also begin resolving and connecting to attacker-controlled infrastructure. Without DNS visibility, all outbound traffic can look the same.
+                            </p>
+                            <p>
+                                Two factors make IoT DNS risk worse:
+                            </p>
+                            <ol>
+                                <li><strong>Opaque behavior:</strong> many devices provide no UI to show what they connect to or why.</li>
+                                <li><strong>Uniform trust:</strong> a default router configuration typically allows any device to resolve any domain using any resolver.</li>
+                            </ol>
+                            <p>
+                                The result is a network where the least trustworthy devices can talk to almost anything—exactly the opposite of least privilege.
+                            </p>
+
+                            <h3>Practical DNS architectures for small networks</h3>
+                            <p>
+                                You don’t need enterprise DNS appliances to improve security. A few practical approaches work well:
+                            </p>
+
+                            <h4>Option A: Use the router as DNS (simplest)</h4>
+                            <p>
+                                Many routers forward DNS requests to an upstream resolver. This is easy, but you may have limited logging and filtering.
+                                If your router supports basic DNS filtering, it can still be worthwhile for quick wins.
+                            </p>
+
+                            <h4>Option B: Use a local DNS resolver with filtering (balanced)</h4>
+                            <p>
+                                A local resolver (running on a small computer or server) can provide better visibility and policy control. The goal isn’t to over-engineer;
+                                it’s to gain a stable point where you can apply rules consistently. Many setups also benefit from caching, which can reduce latency.
+                            </p>
+
+                            <h4>Option C: Managed DNS security service (low-maintenance)</h4>
+                            <p>
+                                Some organizations prefer a reputable managed DNS security provider that blocks known malicious domains. This can reduce operational burden,
+                                but you should still consider privacy tradeoffs and ensure you can audit and control the policy.
+                            </p>
+
+                            <h3>DNS filtering strategies that remain professional and realistic</h3>
+                            <p>
+                                “Block ads” is not a security strategy by itself (though it can reduce some exposure). A security-oriented filtering approach focuses on:
+                            </p>
+                            <ul>
+                                <li><strong>Known malicious infrastructure:</strong> domains associated with malware, phishing, and command-and-control.</li>
+                                <li><strong>New/unknown domains for IoT:</strong> if a thermostat suddenly queries a brand-new domain unrelated to its vendor, that is worth investigation.</li>
+                                <li><strong>Risky categories:</strong> newly registered domains, dynamic DNS providers, and suspicious TLD patterns—used carefully to avoid false positives.</li>
+                            </ul>
+                            <p>
+                                The caution is important: over-blocking breaks devices and trains users to disable protections. Your goal is sustainable security:
+                                a policy that works day-to-day.
+                            </p>
+
+                            <h3>What about DoH/DoT (encrypted DNS)?</h3>
+                            <p>
+                                Encrypted DNS such as DoH (DNS-over-HTTPS) and DoT (DNS-over-TLS) improves privacy by preventing passive observers from reading DNS queries.
+                                However, it can also bypass local DNS logging and filtering if devices use their own encrypted resolvers.
+                            </p>
+                            <p>
+                                In a small environment, the practical approach is:
+                            </p>
+                            <ul>
+                                <li>Use encrypted DNS for your own trusted devices where feasible, for privacy.</li>
+                                <li>For IoT segments, prefer enforcing a single resolver so you can apply security policy and detect anomalies.</li>
+                                <li>Block outbound DNS to the internet except to your chosen resolver(s) when your router/firewall supports it.</li>
+                            </ul>
+                            <p>
+                                This is egress control applied to DNS: not “no DNS,” but “DNS through a known policy point.”
+                            </p>
+
+                            <h3>Egress control: the overlooked half of segmentation</h3>
+                            <p>
+                                Segmentation controls east-west traffic (device-to-device). Egress control controls north-south traffic (device-to-internet).
+                                For IoT, egress control is powerful because many devices have a narrow functional requirement: they talk to a small set of vendor endpoints.
+                            </p>
+                            <p>
+                                A mature approach is allow-listing, but allow-listing can be difficult because vendors use CDNs and rotating domains.
+                                A pragmatic middle ground is:
+                            </p>
+                            <ol>
+                                <li>Block inbound exposure (no port forwarding to IoT, disable UPnP).</li>
+                                <li>Constrain outbound destinations where practical (DNS filtering + category blocklists).</li>
+                                <li>Monitor for “new destinations” and treat them as events worth explaining.</li>
+                            </ol>
+
+                            <h3>How to integrate DNS security with WatchDog’s scanning workflow</h3>
+                            <p>
+                                WatchDog focuses on LAN visibility: discovery, open ports, and monitoring. DNS security complements that by adding outbound visibility.
+                                Put them together and you get a stronger operational story:
+                            </p>
+                            <ul>
+                                <li><strong>Device inventory (WatchDog):</strong> know what exists and where it is.</li>
+                                <li><strong>Exposure mapping (WatchDog):</strong> know which services are reachable inside the LAN.</li>
+                                <li><strong>Outbound policy (DNS/egress):</strong> know where devices are allowed to connect.</li>
+                                <li><strong>Drift detection (both):</strong> watch for new ports <em>and</em> new domains.</li>
+                            </ul>
+                            <p>
+                                This reduces the chance that a compromise goes unnoticed. Even if an attacker doesn’t need inbound access, they often need outbound connectivity.
+                                Outbound controls and telemetry can break the attacker’s assumptions.
+                            </p>
+
+                            <h3>A practical “secure DNS” checklist for IoT segments</h3>
+                            <ol>
+                                <li>Choose a DNS resolver strategy (router, local resolver, or managed DNS security).</li>
+                                <li>Enforce that IoT devices use your chosen DNS (where your router/firewall supports it).</li>
+                                <li>Enable DNS filtering for known malicious domains.</li>
+                                <li>Review new/unusual domains periodically and investigate outliers.</li>
+                                <li>Combine DNS signals with WatchDog scan drift (new devices, new ports) to prioritize investigations.</li>
+                            </ol>
+
+                            <p class="post-callout">
+                                <strong>WatchDog tie-in:</strong> Use WatchDog to validate the “who” and the “what” on your LAN (devices and services), then use DNS controls to shape the “where” (destinations). Together, they provide a realistic defensive posture
+                                for home and SMB IoT environments.
+                            </p>
+                        </div>
+
+                        <footer class="post-footer">
+                            <a class="btn btn-sm btn-outline-primary" href="blog.html"><i class="bi bi-arrow-up-circle me-2" aria-hidden="true"></i>Back to Blog</a>
+                        </footer>
+                    </article>
+            </div>
+        </div>
+    </main>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">
+        <i class="bi bi-arrow-bar-up"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="watchdog-footer text-light pt-5 pb-4">
+        <div class="container">
+
+            <div class="row g-4">
+
+                <!-- Brand / About -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-brand">
+                        <div class="d-flex align-items-center gap-2">
+                            <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='%232563eb'%3E%3Cpath%20d='M12%202L1%207v6c0%205%204%209%2011%209s11-4%2011-9V7L12%202z'/%3E%3C/svg%3E"
+                                 width="40" height="40" class="d-inline-block align-text-top" style="margin-top: -16px;" alt="WatchDog Logo">
+                            <h3 class="fw-bold mb-3">WatchDog</h3>
+                        </div>
+                        <p class="text-white-50 mb-0">
+                            A lightweight, fast, and secure IoT network scanner built to
+                            discover vulnerabilities and provide real-time insights into your devices.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Features -->
+                <div class="col-lg-2 col-md-6 ms-lg-auto">
+                    <h6 class="fw-semibold mb-3">Features</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li>Device Discovery</li>
+                        <li>Port Scanning</li>
+                        <li>Security Insights</li>
+                        <li>Live Dashboard</li>
+                    </ul>
+                </div>
+
+                <!-- Solutions -->
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-semibold mb-3">Solutions</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li>Home Networks</li>
+                        <li>IoT Devices</li>
+                        <li>Small Offices</li>
+                        <li>Security Monitoring</li>
+                    </ul>
+                </div>
+
+                <!-- Supported -->
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-semibold mb-3">Supported</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li>Windows</li>
+                        <li>Local Networks</li>
+                        <li>IPv4 Scanning</li>
+                        <li>Export Reports</li>
+                    </ul>
+                </div>
+
+                <!-- Developer Highlight -->
+                <div class="col-lg-4 col-md-6 mt-4 mt-lg-0">
+                    <div class="developer-box p-4 rounded-4">
+                        <h6 class="fw-bold text-primary mb-1">Developed By</h6>
+                        <h4 class="fw-bold mb-2">Haseeb Anjum</h4>
+                        <p class="text-white-50 small mb-3">
+                            Creator of WatchDog | Full Stack Developer | Cybersecurity Enthusiast
+                        </p>
+                        <a href="https://www.linkedin.com/in/HaseebAnjumDev/" target="_blank" class="btn btn-outline-primary btn-sm dev-btn">
+                            <i class="bi bi-linkedin me-1"></i> Connect on LinkedIn
+                        </a>
+
+                        <div class="btn-group ms-2">
+                            <button type="button"
+                                    class="btn btn-outline-primary btn-sm dev-btn dropdown-toggle"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false"
+                                    aria-label="Email WatchDog">
+                                <i class="bi bi-envelope-fill me-1"></i> E-mail
+                            </button>
+
+                            <ul class="dropdown-menu dropdown-menu-end shadow-sm rounded-3 py-2" role="menu" aria-label="More email options"
+                                style="border:1px solid rgba(13,110,253,0.06); background: rgba(255,255,255,0.98); min-width: 220px;">
+                                <li>
+                                    <a role="menuitem" class="dropdown-item d-flex align-items-start gap-2 text-dark py-2 px-3"
+                                       target="_blank" rel="noopener noreferrer"
+                                       href="https://mail.google.com/mail/?view=cm&fs=1&to=haseebanjum2611@gmail.com"
+                                       aria-label="Open contact in Gmail">
+                                        <i class="bi bi-envelope-fill text-primary fs-5" aria-hidden="true"></i>
+                                        <div class="text-start">
+                                            <div class="fw-semibold">Open in Gmail</div>
+                                            <small class="text-muted">Compose via Gmail</small>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a role="menuitem" class="dropdown-item d-flex align-items-start gap-2 text-dark py-2 px-3"
+                                       target="_blank" rel="noopener noreferrer"
+                                       href="https://outlook.live.com/owa/?path=/mail/action/compose&to=haseebanjum2611@gmail.com"
+                                       aria-label="Open contact in Outlook web">
+                                        <i class="bi bi-box-arrow-up-right text-primary fs-5" aria-hidden="true"></i>
+                                        <div class="text-start">
+                                            <div class="fw-semibold">Open in Outlook (web)</div>
+                                            <small class="text-muted">Compose via Outlook.com</small>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a role="menuitem" class="dropdown-item d-flex align-items-start gap-2 text-dark py-2 px-3"
+                                       href="mailto:haseebanjum2611@gmail.com" aria-label="Open contact in default mail app">
+                                        <i class="bi bi-mailbox text-primary fs-5" aria-hidden="true"></i>
+                                        <div class="text-start">
+                                            <div class="fw-semibold">Open in Default Mail App</div>
+                                            <small class="text-muted">Use your system mail client</small>
+                                        </div>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="border-secondary mt-5 mb-3">
+
+            <div class="d-flex flex-column flex-sm-row justify-content-between text-white-50 small">
+                <span>&copy; <span id="footerYear"></span> WatchDog. All rights reserved.</span>
+                <span class="mt-2 mt-sm-0">Designed & Developed by <strong class="text-light">Haseeb Anjum</strong></span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS bundle (includes Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- FontAwesome JS -->
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/js/all.min.js"></script>
+
+    <!-- Main JS File -->
+    <script src="assets/js/main.js" defer></script>
+
+</body>
+</html>
