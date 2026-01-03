@@ -1,6 +1,12 @@
 (function() {
 "use strict";
 
+// Update footer year automatically (standard approach)
+const footerYearEl = document.getElementById("footerYear");
+if (footerYearEl) {
+    footerYearEl.textContent = String(new Date().getFullYear());
+}
+
 window.addEventListener("load", () => {
   const nav = document.querySelector(".navbar");
   if (nav) {
